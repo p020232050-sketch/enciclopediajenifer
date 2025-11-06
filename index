@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lenguajes de Programación - COBAEJ</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #000;
+            color: white;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background-color: white;
+            border-radius: 50%;
+            animation: twinkle 5s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 1; }
+        }
+
+        header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.7);
+            border-bottom: 2px solid #ff4081;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            height: 80px;
+            width: auto;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 20px;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 3rem;
+            color: #f1c40f;
+            text-shadow: 0 0 15px rgba(241, 196, 15, 0.7);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            background: linear-gradient(135deg, #f1c40f, #ff9800);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            position: relative;
+            padding: 10px 0;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ff4081, transparent);
+            animation: titleGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes titleGlow {
+            0% {
+                box-shadow: 0 0 5px #ff4081;
+            }
+            100% {
+                box-shadow: 0 0 20px #ff4081, 0 0 30px #ff4081;
+            }
+        }
+
+        /* IMAGEN MÁS PEQUEÑA CON MARCO */
+        .programming-image {
+            display: block;
+            max-width: 450px; /* Más pequeña */
+            margin: 0 auto 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(255, 64, 129, 0.4);
+            border: 3px solid #ff4081; /* Marco sólido */
+            padding: 5px;
+            background: linear-gradient(135deg, #ff4081, #9c27b0);
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .programming-image:hover {
+            transform: scale(1.02);
+            box-shadow: 0 8px 25px rgba(255, 64, 129, 0.6);
+        }
+
+        .programming-image::before {
+            content: '';
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            border: 2px solid #f1c40f;
+            border-radius: 20px;
+            opacity: 0.7;
+            animation: borderPulse 3s infinite;
+        }
+
+        @keyframes borderPulse {
+            0%, 100% {
+                opacity: 0.5;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.8;
+                transform: scale(1.02);
+            }
+        }
+
+        .search-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 0 auto 40px;
+            padding: 12px 25px;
+            background: linear-gradient(135deg, #9c27b0, #673ab7);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .buttons-container {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .buttons-row {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .language-btn {
+            position: relative;
+            width: 200px;
+            height: 80px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+            padding: 15px;
+        }
+
+        .language-btn:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 25px rgba(0, 0, 0, 0.4);
+        }
+
+        .language-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255,255,255,0.1), rgba(255,255,255,0));
+            z-index: 1;
+        }
+
+        .language-icon {
+            font-size: 2.5rem;
+            margin-right: 10px;
+            z-index: 2;
+            font-weight: 900;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            filter: drop-shadow(2px 2px 3px rgba(0,0,0,0.5));
+        }
+
+        .language-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            z-index: 2;
+            text-align: center;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+        }
+
+        .html { background: linear-gradient(135deg, #ff4081, #e91e63); }
+        .swift { background: linear-gradient(135deg, #9c27b0, #673ab7); }
+        .python { background: linear-gradient(135deg, #ff9800, #f57c00); }
+        .javascript { background: linear-gradient(135deg, #4caf50, #2e7d32); }
+        .c { background: linear-gradient(135deg, #2196f3, #0d47a1); }
+        .csharp { background: linear-gradient(135deg, #00bcd4, #0097a7); }
+        .css { background: linear-gradient(135deg, #9c27b0, #7b1fa2); }
+        .ruby { background: linear-gradient(135deg, #e91e63, #c2185b); }
+        .java { background: linear-gradient(135deg, #9c27b0, #6a1b9a); }
+        .php { background: linear-gradient(135deg, #e91e63, #ad1457); }
+        .cpp { background: linear-gradient(135deg, #7e57c2, #5e35b1); }
+
+        .team-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin: 40px auto 0;
+            padding: 15px 30px;
+            background: linear-gradient(135deg, #ff4081, #9c27b0);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            width: 250px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+        }
+
+        .team-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        .click-stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 10;
+        }
+
+        .click-star {
+            position: absolute;
+            background: linear-gradient(135deg, #ff4081, #e91e63);
+            border-radius: 50%;
+            animation: star-explode 0.8s forwards;
+            box-shadow: 0 0 10px #ff4081;
+        }
+
+        @keyframes star-explode {
+            0% {
+                transform: scale(0);
+                opacity: 1;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 0;
+            }
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal-content {
+            background: linear-gradient(135deg, #6a1b9a, #8e24aa);
+            width: 90%;
+            max-width: 800px;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+            animation: modalFadeIn 0.5s ease;
+            border: 2px solid #ff4081;
+            overflow: hidden;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(-50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ff4081;
+            padding-bottom: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .modal-title {
+            font-size: 2rem;
+            color: #f1c40f;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .close-modal {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .close-modal:hover {
+            color: #ff4081;
+            transform: scale(1.2);
+        }
+
+        .modal-body {
+            line-height: 1.6;
+            position: relative;
+            z-index: 2;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .language-info {
+            margin-bottom: 20px;
+        }
+
+        .language-info h3 {
+            color: #ff4081;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 600;
+        }
+
+        .language-info p {
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .info-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .info-item:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: translateX(5px);
+        }
+
+        .info-title {
+            color: #f1c40f;
+            font-weight: bold;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+        }
+
+        .modal-stars {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .modal-star {
+            position: absolute;
+            background: linear-gradient(135deg, #ff4081, #e91e63);
+            border-radius: 50%;
+            animation: modal-star-twinkle 3s infinite;
+            box-shadow: 0 0 10px #ff4081;
+        }
+
+        @keyframes modal-star-twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .team-info-box {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.8);
+            background: linear-gradient(135deg, #2196f3, #0d47a1);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 15px 35px rgba(33, 150, 243, 0.4);
+            z-index: 1000;
+            max-width: 500px;
+            width: 90%;
+            animation: teamBoxAppear 0.6s ease-out forwards;
+            border: 3px solid #64b5f6;
+            text-align: center;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        @keyframes teamBoxAppear {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.8);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.05);
+            }
+            100% {
+                opacity: 1;
+                transform: translate(-50%, -50%) scale(1);
+            }
+        }
+
+        .team-info-box h3 {
+            color: #ffeb3b;
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+        }
+
+        .team-info-box p {
+            line-height: 1.6;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+
+        .team-info-box .close-team {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .team-info-box .close-team:hover {
+            color: #ffeb3b;
+            transform: scale(1.2);
+        }
+
+        .team-members {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .team-member {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 10px;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .team-member:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-3px);
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            background-color: rgba(0, 0, 0, 0.7);
+            border-top: 2px solid #ff4081;
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 600;
+        }
+
+        /* Estilos para el modal de búsqueda */
+        .search-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .search-modal-content {
+            background: linear-gradient(135deg, #9c27b0, #673ab7);
+            width: 90%;
+            max-width: 600px;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            position: relative;
+            animation: modalFadeIn 0.5s ease;
+            border: 2px solid #ff4081;
+            overflow: hidden;
+        }
+
+        .search-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ff4081;
+            padding-bottom: 15px;
+        }
+
+        .search-title {
+            font-size: 1.8rem;
+            color: #f1c40f;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .search-input-container {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 50px 15px 20px;
+            border-radius: 50px;
+            border: 2px solid #ff4081;
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            font-size: 1.1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            border-color: #f1c40f;
+            box-shadow: 0 0 10px rgba(241, 196, 15, 0.5);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ff4081;
+            font-size: 1.2rem;
+        }
+
+        .search-results {
+            max-height: 300px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+
+        .search-result-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            margin-bottom: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .search-result-item:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateX(5px);
+        }
+
+        .search-result-icon {
+            font-size: 2rem;
+            width: 40px;
+            text-align: center;
+        }
+
+        .search-result-name {
+            font-size: 1.2rem;
+            font-weight: bold;
+            font-family: 'Rajdhani', sans-serif;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 20px;
+            color: #f1c40f;
+            font-size: 1.1rem;
+        }
+
+        .close-search {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .close-search:hover {
+            color: #ff4081;
+            transform: scale(1.2);
+        }
+
+        @media (max-width: 768px) {
+            .buttons-row {
+                gap: 15px;
+            }
+            
+            .language-btn {
+                width: 150px;
+                height: 70px;
+            }
+            
+            .language-icon {
+                font-size: 2rem;
+            }
+            
+            .language-name {
+                font-size: 1rem;
+            }
+            
+            .programming-image {
+                max-width: 320px; /* Aún más pequeña en móviles */
+            }
+            
+            .modal-content {
+                width: 95%;
+                padding: 20px;
+            }
+            
+            .modal-title {
+                font-size: 1.5rem;
+            }
+            
+            .team-info-box {
+                padding: 20px;
+            }
+            
+            .team-info-box h3 {
+                font-size: 1.5rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+                letter-spacing: 1px;
+            }
+            
+            .search-modal-content {
+                width: 95%;
+                padding: 20px;
+            }
+            
+            .search-title {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+
+    <header>
+        <div class="logo-container">
+            <div class="logo">
+                <img src="Logo COBAEJ.png" alt="COBAEJ - Colegio de Bachilleres del Estado de Jalisco" class="logo">
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <h2>Conociendo los lenguajes de programación</h2>
+        
+        <!-- IMAGEN MÁS PEQUEÑA CON MARCO -->
+        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1170&q=80" alt="Programación y código" class="programming-image">
+        
+        <button class="search-btn" id="searchBtn">
+            <i class="fas fa-search"></i>
+            Buscar lenguaje de programación
+        </button>
+        
+        <div class="buttons-container">
+            <div class="buttons-row">
+                <button class="language-btn html" data-language="html">
+                    <div class="language-icon"><i class="fab fa-html5"></i></div>
+                    <div class="language-name">HTML</div>
+                </button>
+                
+                <button class="language-btn swift" data-language="swift">
+                    <div class="language-icon"><i class="fab fa-swift"></i></div>
+                    <div class="language-name">SWIFT</div>
+                </button>
+                
+                <button class="language-btn python" data-language="python">
+                    <div class="language-icon"><i class="fab fa-python"></i></div>
+                    <div class="language-name">PYTHON</div>
+                </button>
+                
+                <button class="language-btn javascript" data-language="javascript">
+                    <div class="language-icon"><i class="fab fa-js-square"></i></div>
+                    <div class="language-name">JAVASCRIPT</div>
+                </button>
+            </div>
+            
+            <div class="buttons-row">
+                <button class="language-btn c" data-language="c">
+                    <div class="language-icon"><i class="fab fa-cuttlefish"></i></div>
+                    <div class="language-name">C</div>
+                </button>
+                
+                <button class="language-btn csharp" data-language="csharp">
+                    <div class="language-icon"><i class="fab fa-microsoft"></i></div>
+                    <div class="language-name">C#</div>
+                </button>
+                
+                <button class="language-btn css" data-language="css">
+                    <div class="language-icon"><i class="fab fa-css3-alt"></i></div>
+                    <div class="language-name">CSS</div>
+                </button>
+                
+                <button class="language-btn ruby" data-language="ruby">
+                    <div class="language-icon"><i class="fas fa-gem"></i></div>
+                    <div class="language-name">RUBY</div>
+                </button>
+            </div>
+            
+            <div class="buttons-row">
+                <button class="language-btn java" data-language="java">
+                    <div class="language-icon"><i class="fab fa-java"></i></div>
+                    <div class="language-name">JAVA</div>
+                </button>
+                
+                <button class="language-btn php" data-language="php">
+                    <div class="language-icon"><i class="fab fa-php"></i></div>
+                    <div class="language-name">PHP</div>
+                </button>
+                
+                <button class="language-btn cpp" data-language="cpp">
+                    <div class="language-icon"><i class="fas fa-plus-square"></i></div>
+                    <div class="language-name">C++</div>
+                </button>
+            </div>
+        </div>
+        
+        <button class="team-btn" id="teamBtn">
+            Sobre el equipo
+            <i class="fas fa-arrow-right"></i>
+        </button>
+    </div>
+
+    <!-- Modal de información de lenguajes (existente) -->
+    <div class="modal" id="infoModal">
+        <div class="modal-content">
+            <div class="modal-stars" id="modalStars"></div>
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle">
+                    <i class="fab" id="modalIcon"></i>
+                    <span id="modalLanguageName">Lenguaje</span>
+                </h2>
+                <button class="close-modal" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body" id="modalBody">
+            </div>
+        </div>
+    </div>
+
+    <!-- Nuevo modal de búsqueda -->
+    <div class="search-modal" id="searchModal">
+        <div class="search-modal-content">
+            <div class="search-header">
+                <h2 class="search-title">
+                    <i class="fas fa-search"></i>
+                    Buscar Lenguaje
+                </h2>
+                <button class="close-search" id="closeSearch">&times;</button>
+            </div>
+            
+            <div class="search-input-container">
+                <input type="text" class="search-input" id="searchInput" placeholder="Escribe el nombre de un lenguaje...">
+                <i class="fas fa-search search-icon"></i>
+            </div>
+            
+            <div class="search-results" id="searchResults">
+                <!-- Los resultados de búsqueda aparecerán aquí -->
+            </div>
+        </div>
+    </div>
+
+    <div class="team-info-box" id="teamInfoBox">
+        <button class="close-team" id="closeTeam">&times;</button>
+        <h3><i class="fas fa-users"></i> Nuestro Equipo</h3>
+        <p>Somos estudiantes del <strong>5to semestre</strong> del <strong>COBAEJ</strong>, apasionados por la tecnología y el desarrollo de software.</p>
+        <p>Este proyecto fue creado para aprender sobre los diferentes lenguajes de programación y compartir nuestro conocimiento con la comunidad.</p>
+        
+        <div class="team-members">
+            <div class="team-member">
+                <i class="fas fa-user-graduate"></i>
+                <p>Desarrolladores</p>
+            </div>
+            <div class="team-member">
+                <i class="fas fa-code"></i>
+                <p>Programadores</p>
+            </div>
+            <div class="team-member">
+                <i class="fas fa-paint-brush"></i>
+                <p>Diseñadores</p>
+            </div>
+        </div>
+        
+        <p style="margin-top: 20px; font-style: italic; color: #ffeb3b;">
+            ¡Aprendiendo y creando el futuro!
+        </p>
+    </div>
+
+    <footer>
+        <p>COBAEJ - 5to Semestre &copy; 2025</p>
+    </footer>
+
+    <script>
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starCount = 200;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                
+                const size = Math.random() * 3 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                
+                star.style.animationDelay = `${Math.random() * 5}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        function createModalStars() {
+            const modalStarsContainer = document.getElementById('modalStars');
+            modalStarsContainer.innerHTML = '';
+            
+            const starCount = 20;
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('modal-star');
+                
+                const size = Math.random() * 5 + 2;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.top = `${Math.random() * 100}%`;
+                
+                star.style.animationDelay = `${Math.random() * 3}s`;
+                
+                modalStarsContainer.appendChild(star);
+            }
+        }
+        
+        function createClickStars(element) {
+            const starsContainer = document.createElement('div');
+            starsContainer.classList.add('click-stars');
+            
+            const starCount = 15;
+            const rect = element.getBoundingClientRect();
+            
+            for (let i = 0; i < starCount; i++) {
+                const star = document.createElement('div');
+                star.classList.add('click-star');
+                
+                const size = Math.random() * 10 + 5;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                
+                const x = Math.random() * rect.width;
+                const y = Math.random() * rect.height;
+                star.style.left = `${x}px`;
+                star.style.top = `${y}px`;
+                
+                star.style.animationDelay = `${Math.random() * 0.5}s`;
+                
+                starsContainer.appendChild(star);
+            }
+            
+            element.appendChild(starsContainer);
+            
+            setTimeout(() => {
+                starsContainer.remove();
+            }, 800);
+        }
+        
+        const languageInfo = {
+            html: {
+                name: "HTML",
+                icon: "fa-html5",
+                description: "HTML (HyperText Markup Language) es el lenguaje de marcado estándar para crear páginas web. Define la estructura y el significado del contenido web mediante etiquetas.",
+                usage: "Crear y organizar texto, imágenes, enlaces, formularios y otros elementos en sitios web.",
+                application: "Se usa en editores como Visual Studio Code, Sublime Text o Brackets."
+            },
+            css: {
+                name: "CSS",
+                icon: "fa-css3-alt",
+                description: "CSS (Cascading Style Sheets) es un lenguaje de hojas de estilo que describe cómo se deben mostrar los elementos HTML en la pantalla, papel o en otros medios.",
+                usage: "Aplicar colores, tamaños, fuentes, posicionamiento y estilos visuales a páginas web.",
+                application: "Se usa junto con HTML en Visual Studio Code o Atom."
+            },
+            javascript: {
+                name: "JavaScript",
+                icon: "fa-js-square",
+                description: "JavaScript es un lenguaje de programación interpretado y dinámico que permite crear contenido interactivo en páginas web.",
+                usage: "Agregar interactividad a las páginas web (botones, animaciones, efectos, validaciones).",
+                application: "Se ejecuta en navegadores como Google Chrome, Firefox y en editores como VS Code."
+            },
+            python: {
+                name: "Python",
+                icon: "fa-python",
+                description: "Python es un lenguaje de programación de alto nivel, interpretado y de propósito general. Es conocido por su sintaxis clara y legible.",
+                usage: "Inteligencia artificial, automatización, análisis de datos, desarrollo web y científico.",
+                application: "Se programa en PyCharm, VS Code, Jupyter Notebook o IDLE."
+            },
+            java: {
+                name: "Java",
+                icon: "fa-java",
+                description: "Java es un lenguaje de programación orientado a objetos, robusto y multiplataforma. Su lema es 'escribe una vez, ejecuta en cualquier lugar'.",
+                usage: "Crear aplicaciones Android, programas empresariales, sistemas web y videojuegos.",
+                application: "Se usa en Eclipse, NetBeans o IntelliJ IDEA."
+            },
+            c: {
+                name: "C",
+                icon: "fa-cuttlefish",
+                description: "C es un lenguaje de programación de propósito general, de bajo nivel y muy eficiente. Es la base de muchos sistemas operativos y lenguajes modernos.",
+                usage: "Crear sistemas operativos, software de control, programas embebidos y compiladores.",
+                application: "Se programa en Code::Blocks, Dev-C++ o VS Code."
+            },
+            cpp: {
+                name: "C++",
+                icon: "fa-plus-square",
+                description: "C++ es una extensión del lenguaje C que añade características de programación orientada a objetos, manteniendo la eficiencia y control de C.",
+                usage: "Videojuegos, simulaciones, software de alto rendimiento y aplicaciones de sistema.",
+                application: "Se usa en Visual Studio, Code::Blocks o Dev-C++."
+            },
+            csharp: {
+                name: "C#",
+                icon: "fa-microsoft",
+                description: "C# es un lenguaje de programación moderno creado por Microsoft, orientado a objetos y diseñado para la plataforma .NET.",
+                usage: "Desarrollar videojuegos (con Unity), apps de escritorio, web y móviles.",
+                application: "Se programa en Visual Studio o Rider."
+            },
+            swift: {
+                name: "Swift",
+                icon: "fa-swift",
+                description: "Swift es un lenguaje de programación moderno creado por Apple, diseñado para ser seguro, rápido y expresivo.",
+                usage: "Crear aplicaciones para iPhone, iPad, Mac, Apple Watch y Apple TV.",
+                application: "Se usa en Xcode, el entorno oficial de Apple."
+            },
+            ruby: {
+                name: "Ruby",
+                icon: "fa-gem",
+                description: "Ruby es un lenguaje de programación dinámico y de código abierto, enfocado en la simplicidad y productividad.",
+                usage: "Desarrollo web con el framework Ruby on Rails, scripting y automatización.",
+                application: "Se usa en RubyMine, VS Code o Sublime Text."
+            },
+            php: {
+                name: "PHP",
+                icon: "fa-php",
+                description: "PHP es un lenguaje de programación del lado del servidor, diseñado específicamente para el desarrollo web.",
+                usage: "Crear sitios web dinámicos, conectar bases de datos y manejar formularios.",
+                application: "Se usa en XAMPP, VS Code, NetBeans o PHPStorm."
+            }
+        };
+        
+        function showLanguageInfo(language) {
+            const info = languageInfo[language];
+            const modal = document.getElementById('infoModal');
+            const modalTitle = document.getElementById('modalLanguageName');
+            const modalIcon = document.getElementById('modalIcon');
+            const modalBody = document.getElementById('modalBody');
+            
+            modalTitle.textContent = info.name;
+            modalIcon.className = `fab ${info.icon}`;
+            
+            modalBody.innerHTML = `
+                <div class="language-info">
+                    <div class="info-item">
+                        <div class="info-title">
+                            <i class="fas fa-info-circle"></i>
+                            Descripción
+                        </div>
+                        <p>${info.description}</p>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-title">
+                            <i class="fas fa-tasks"></i>
+                            Uso principal
+                        </div>
+                        <p>${info.usage}</p>
+                    </div>
+                    
+                    <div class="info-item">
+                        <div class="info-title">
+                            <i class="fas fa-laptop-code"></i>
+                            Aplicación
+                        </div>
+                        <p>${info.application}</p>
+                    </div>
+                </div>
+            `;
+            
+            createModalStars();
+            modal.style.display = 'flex';
+        }
+        
+        function showSearchModal() {
+            const searchModal = document.getElementById('searchModal');
+            searchModal.style.display = 'flex';
+            
+            // Enfocar el campo de búsqueda
+            document.getElementById('searchInput').focus();
+            
+            // Mostrar todos los lenguajes inicialmente
+            performSearch('');
+        }
+        
+        function performSearch(query) {
+            const resultsContainer = document.getElementById('searchResults');
+            const normalizedQuery = query.toLowerCase().trim();
+            
+            // Filtrar lenguajes que coincidan con la búsqueda
+            const filteredLanguages = Object.entries(languageInfo).filter(([key, info]) => {
+                return info.name.toLowerCase().includes(normalizedQuery);
+            });
+            
+            // Limpiar resultados anteriores
+            resultsContainer.innerHTML = '';
+            
+            // Mostrar resultados o mensaje de no resultados
+            if (filteredLanguages.length === 0) {
+                resultsContainer.innerHTML = '<div class="no-results">No se encontraron lenguajes que coincidan con tu búsqueda.</div>';
+            } else {
+                filteredLanguages.forEach(([key, info]) => {
+                    const resultItem = document.createElement('div');
+                    resultItem.className = 'search-result-item';
+                    resultItem.setAttribute('data-language', key);
+                    
+                    resultItem.innerHTML = `
+                        <div class="search-result-icon">
+                            <i class="fab ${info.icon}"></i>
+                        </div>
+                        <div class="search-result-name">${info.name}</div>
+                    `;
+                    
+                    resultItem.addEventListener('click', function() {
+                        const language = this.getAttribute('data-language');
+                        closeSearchModal();
+                        showLanguageInfo(language);
+                    });
+                    
+                    resultsContainer.appendChild(resultItem);
+                });
+            }
+        }
+        
+        function closeSearchModal() {
+            document.getElementById('searchModal').style.display = 'none';
+            document.getElementById('searchInput').value = '';
+        }
+        
+        function showTeamInfo() {
+            const teamBox = document.getElementById('teamInfoBox');
+            teamBox.style.display = 'block';
+            createClickStars(document.getElementById('teamBtn'));
+        }
+        
+        function closeTeamInfo() {
+            const teamBox = document.getElementById('teamInfoBox');
+            teamBox.style.display = 'none';
+        }
+        
+        document.querySelectorAll('.language-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 200);
+                
+                createClickStars(this);
+                
+                const language = this.getAttribute('data-language');
+                setTimeout(() => {
+                    showLanguageInfo(language);
+                }, 300);
+            });
+        });
+        
+        document.getElementById('searchBtn').addEventListener('click', function() {
+            showSearchModal();
+        });
+        
+        document.getElementById('searchInput').addEventListener('input', function() {
+            performSearch(this.value);
+        });
+        
+        document.getElementById('closeSearch').addEventListener('click', function() {
+            closeSearchModal();
+        });
+        
+        document.getElementById('searchModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeSearchModal();
+            }
+        });
+        
+        document.getElementById('teamBtn').addEventListener('click', function() {
+            showTeamInfo();
+        });
+        
+        document.getElementById('closeModal').addEventListener('click', function() {
+            document.getElementById('infoModal').style.display = 'none';
+        });
+        
+        document.getElementById('infoModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                this.style.display = 'none';
+            }
+        });
+        
+        document.getElementById('closeTeam').addEventListener('click', function() {
+            closeTeamInfo();
+        });
+        
+        document.getElementById('teamInfoBox').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeTeamInfo();
+            }
+        });
+        
+        window.addEventListener('load', createStars);
+    </script>
+</body>
+</html>
